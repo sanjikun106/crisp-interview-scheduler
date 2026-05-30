@@ -1,0 +1,61 @@
+:root {
+  --bg: #f8f7f4;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --text-soft: #55524c;
+  --muted: #8a857c;
+  --border: #e3e0d9;
+  --border-strong: #cac5bb;
+  --accent: #7a1f2e;
+  --accent-soft: #f9eef0;
+  --ok: #1a6b45;
+  --ok-bg: #edf7f1;
+  --err: #a32020;
+  --err-bg: #fdf0f0;
+  --radius: 10px;
+  --font: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}

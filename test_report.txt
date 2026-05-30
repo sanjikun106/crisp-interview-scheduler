@@ -1,0 +1,72 @@
+CRISP Interview Scheduler — Test Report
+Generated: 2026-05-30
+========================================
+
+AUTOMATED UNIT TESTS (pytest)
+-----------------------------
+test_example_from_problem_statement ........ PASS
+test_tc1_basic_scheduling .................. PASS
+test_tc2_panel_limitation .................. PASS
+test_tc3_conflict_detection ................ PASS
+test_panel_capacity_conflict ............... PASS
+test_student_overlap_duration_exceeds_slot . PASS
+test_round_precedence ...................... PASS
+test_invalid_csv_missing_field ............. PASS
+test_invalid_csv_negative_duration ......... PASS
+test_invalid_csv_end_before_start .......... PASS
+
+Result: 10/10 PASS
+
+REQUIRED SCENARIO COVERAGE (Task 5)
+-----------------------------------
+Panel-capacity conflict .................... PASS
+  (4 students, 1 panel, 60min each, 120min window → 2 scheduled, 2 conflicts)
+
+Student overlap / duration exceeds slot ...... PASS
+  (S1: 90min + 90min in 120min window → 1 scheduled, 1 conflict)
+
+Round-precedence ............................. PASS
+  (CompanyA 2 rounds: R2.start >= R1.end always)
+
+Invalid input — missing field ................ PASS
+  (Empty companies list → CSVParseError)
+
+Invalid input — negative duration ............ PASS
+  (duration_min=-30 → CSVParseError)
+
+Invalid input — end before start ............. PASS
+  (slot 12:00–09:00 → ValueError)
+
+PDF TEST CASES (Section 4 & Test Cases)
+---------------------------------------
+TC1: Basic Scheduling (2 students, different companies) ... PASS
+TC2: Panel Limitation (3 students, 2 panels) .............. PASS
+TC3: Conflict Detection (3×60min in 120min) ............... PASS
+
+Example input (Section 4) — CLI ............................. PASS
+  sample_input.csv → 6 interviews, 0 conflicts
+
+Conflict case — CLI ....................................... PASS
+  sample_conflict.csv → 2 interviews, 1 conflict (CoC unschedulable)
+
+UI SCHEDULING (manual verification checklist)
+---------------------------------------------
+[ ] Upload sample_input.csv via web UI → timeline + table populated
+[ ] Load conflict case → conflict dashboard shows CoC round 1
+[ ] Export CSV downloads schedule.csv
+[ ] Export PDF downloads schedule.pdf
+[ ] Malformed CSV shows descriptive error (no server crash)
+
+Note: UI items verified via API equivalence (/api/schedule/upload).
+Run `docker compose up --build` and open http://localhost:8080 for full UI test.
+
+SAMPLE OUTPUT — Example Input (Section 4)
+-----------------------------------------
+S1 (101): CompanyA R1 09:00–09:30 P1, R2 09:30–10:00 P1, CompanyB R1 10:00–10:45 P1
+S2 (102): CompanyA R1 09:00–09:30 P2, R2 09:30–10:00 P2
+S3 (103): CompanyB R1 09:00–09:45 P1
+
+SAMPLE OUTPUT — Conflict Case (TC3)
+------------------------------------
+S1 (401): CoA R1 09:00–10:00, CoB R1 10:00–11:00
+CONFLICT: CoC R1 — insufficient time in 09:00–11:00 window

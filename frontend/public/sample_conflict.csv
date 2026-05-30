@@ -1,0 +1,13 @@
+[students]
+student_id,roll,companies
+S1,401,"CoA,CoB,CoC"
+
+[companies]
+name,duration_min,rounds,panels
+CoA,60,1,1
+CoB,60,1,1
+CoC,60,1,1
+
+[slot]
+start,end
+09:00,11:00

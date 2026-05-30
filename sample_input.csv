@@ -1,0 +1,14 @@
+[students]
+student_id,roll,companies
+S1,101,"CompanyA,CompanyB"
+S2,102,CompanyA
+S3,103,CompanyB
+
+[companies]
+name,duration_min,rounds,panels
+CompanyA,30,2,2
+CompanyB,45,1,1
+
+[slot]
+start,end
+09:00,12:00
